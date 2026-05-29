@@ -1,0 +1,57 @@
+VERSION "honda-bosch-36802-TBA candidate (verified-decode draft, for community verification)"
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: RADAR XXX
+
+
+BO_ 640 RADAR_TRACK_PRIMARY: 8 RADAR
+ SG_ RANGE : 7|7@0+ (10,10) [10|770] "m" XXX
+ SG_ AZIMUTH_RAW : 39|16@0+ (1,-32768) [-32768|32767] "" XXX
+ SG_ REL_VELOCITY_RAW : 55|8@0+ (1,-125) [-125|130] "" XXX
+
+BO_ 479 ACC_CONTROL: 8 RADAR
+ SG_ GAS_COMMAND : 7|16@0- (1,0) [-32768|32767] "" XXX
+ SG_ ACCEL_COMMAND : 31|11@0- (0.01,0) [-10|10] "m/s2" XXX
+ SG_ CONTROL_ON : 23|3@0+ (1,0) [0|7] "" XXX
+ SG_ BRAKE_REQUEST : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ AEB_STATUS : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ AEB_PREPARE : 43|1@0+ (1,0) [0|1] "" XXX
+ SG_ AEB_BRAKING : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ CHECKSUM : 59|4@0+ (1,0) [0|15] "" XXX
+ SG_ COUNTER : 61|2@0+ (1,0) [0|3] "" XXX
+
+
+CM_ BO_ 640 "Primary radar track (slot 0 of the 0x280-0x2FF object array). RANGE is QUANTIZED to 10 m (= ((bytes0:1 BE16) >> 9) * 10 + 10); the field only steps in 10 m bins. Fine and close-range ranging are internal to the radar's AEB and are NOT published on this bus. No-object sentinel: bytes0:1 == 0xFEF0. AZIMUTH_RAW (centered 0x8000, left positive) and REL_VELOCITY_RAW (centered 0x7D=zero, closing negative) are decoded-but-UNCALIBRATED: the count->degree and count->m/s scales are not yet established.";
+CM_ SG_ 640 RANGE "((bytes0:1 big-endian) >> 9) * 10 + 10 meters. Low 9 bits are status flags, not range. 10 m resolution is all the bus exposes.";
+CM_ BO_ 479 "Radar ACC control frame on the powertrain bus. Layout matches opendbc and was confirmed against ~73k real frames (Honda checksum 100%). AEB_STATUS/AEB_PREPARE/AEB_BRAKING were NEVER observed asserting in normal driving (no AEB event captured); their behavior during a true AEB event is UNCONFIRMED and needs a bench test.";

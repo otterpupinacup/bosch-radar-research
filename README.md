@@ -144,6 +144,11 @@ carries `0x1DF` with a bench sniff before committing to a harness.)*
 
 - `sniff_radar.py` — read-only, all-bus CAN logger (forces the panda into listen-only; never
   transmits). This is the only artifact here that is safe to run as-is.
+- `stock_radar_candidate.dbc` — candidate DBC of the **verified** decode (`0x280` track + `0x1DF`
+  control), published for independent verification. `RANGE` decodes to tape-measured 10/20/50 m
+  (10 m-quantized); azimuth/vRel are decoded-but-**uncalibrated**; the `0x1DF` AEB-event behavior is
+  **unconfirmed**. cantools-validated. **Corrections / PRs welcome** — load it in cabana against a
+  capture and check it.
 
 ## Status
 
